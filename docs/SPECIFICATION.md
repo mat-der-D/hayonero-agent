@@ -10,7 +10,7 @@
 ### 2.1 監視対象
 
 - **チャンネル**: サーバー内の全テキストチャンネル
-- **対象時間帯**: 毎日 0:00〜3:00 JST
+- **対象時間帯**: 毎日 `QUIET_HOUR_START`〜`QUIET_HOUR_END` JST（デフォルト: 0:00〜3:00）
 - **除外対象**: BOT ユーザー（`is_bot` フラグが true のユーザー）および `EXCLUDED_USER_IDS` で指定されたユーザー
 
 ### 2.2 返信ロジック
@@ -93,6 +93,8 @@ XServer VPS がレスポンスを受けて Discord に reply を送信
 |--------|------|------|-----------|
 | `DISCORD_TOKEN` | ✓ | Discord BOT トークン | - |
 | `CALM_DOWN_TIME_MIN` | | 返信後の沈黙時間（分） | `5` |
+| `QUIET_HOUR_START` | | 監視開始時刻（JST、0〜23） | `0` |
+| `QUIET_HOUR_END` | | 監視終了時刻（JST、1〜24、排他的） | `3` |
 | `EXCLUDED_USER_IDS` | | 監視除外するユーザー ID（カンマ区切り） | `""` |
 | GCP 認証情報 | ✓ | Firestore アクセス用（Cloud Run では ADC 自動適用） | - |
 

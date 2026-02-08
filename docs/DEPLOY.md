@@ -41,7 +41,7 @@ gcloud run deploy onene-api \
   --source . \
   --region asia-northeast1 \
   --allow-unauthenticated \
-  --set-env-vars "CALM_DOWN_TIME_MIN=5,EXCLUDED_USER_IDS="
+  --set-env-vars "CALM_DOWN_TIME_MIN=5,QUIET_HOUR_START=0,QUIET_HOUR_END=3,EXCLUDED_USER_IDS="
 ```
 
 > `EXCLUDED_USER_IDS` に除外したいユーザーの Discord ID をカンマ区切りで指定します（例: `EXCLUDED_USER_IDS=123456789,987654321`）。
@@ -168,4 +168,6 @@ sudo systemctl restart onene-bot
 | `DISCORD_TOKEN` | bot | ✓ | Discord BOT トークン |
 | `CLOUD_RUN_URL` | bot | ✓ | Cloud Run サービスの URL |
 | `CALM_DOWN_TIME_MIN` | api | | 返信後の沈黙時間（分）。デフォルト: `5` |
+| `QUIET_HOUR_START` | api | | 監視開始時刻（JST、0〜23）。デフォルト: `0` |
+| `QUIET_HOUR_END` | api | | 監視終了時刻（JST、1〜24、排他的）。デフォルト: `3` |
 | `EXCLUDED_USER_IDS` | api | | 監視除外するユーザー ID（カンマ区切り）。デフォルト: `""` |

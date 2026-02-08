@@ -8,6 +8,8 @@ from messages import ESCALATION_MESSAGES, MAX_ESCALATION_LEVEL
 from state import get_user_state, update_user_state
 
 CALM_DOWN_TIME_MIN = int(os.environ.get("CALM_DOWN_TIME_MIN", "5"))
+QUIET_HOUR_START = int(os.environ.get("QUIET_HOUR_START", "0"))
+QUIET_HOUR_END = int(os.environ.get("QUIET_HOUR_END", "3"))
 EXCLUDED_USER_IDS: set[str] = set(
     uid.strip()
     for uid in os.environ.get("EXCLUDED_USER_IDS", "").split(",")
@@ -42,10 +44,10 @@ def check_message(req: CheckMessageRequest) -> CheckMessageResponse:
     if req.user_id in EXCLUDED_USER_IDS:
         return CheckMessageResponse(noop=True)
 
-    # 3. 対象時間帯 (0:00-3:00 JST) の判定
+    # 3. 対象時間帯の判定
     msg_dt = datetime.fromisoformat(req.timestamp)
     msg_jst = msg_dt.astimezone(JST)
-    if not (0 <= msg_jst.hour < 3):
+    if not (QUIET_HOUR_START <= msg_jst.hour < QUIET_HOUR_END):
         return CheckMessageResponse(noop=True)
 
     # 4. Firestore からユーザー状態を取得
